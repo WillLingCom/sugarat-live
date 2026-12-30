@@ -30,6 +30,10 @@ See Luma respond to touch and motion, and follow a conversation with captions.
 
 ![Sugarat Live captions and English practice](artwork/Sugarat%20Live%20-%20captions.gif)
 
+### Roleplay conversation
+
+![Luma roleplaying a conversation](artwork/SUGARAT%20Live%20-%20roleplay.gif)
+
 ## Play without a network
 
 Try these on Luma’s portrait with the speaker on. You can [listen to all four reactions](artwork/reactions/Luma-reactions.wav) before building.
