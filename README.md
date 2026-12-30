@@ -12,7 +12,7 @@ Press **Power** once and tell Luma a story. Ask a follow-up in another language,
 | --- | --- | --- |
 | Converse with GPT Live over Wi-Fi and switch languages. | Touch and motion bring local reactions to the badge. | Build the firmware, run offline tests and remix Luma. |
 
-![Luma on the round screen, from launch to conversation](artwork/Luma-launch-1.6.png)
+![Luma on the round screen, from launch to conversation](artwork/Luma-expressions.png)
 
 ## Demo
 
