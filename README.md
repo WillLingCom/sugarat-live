@@ -18,6 +18,8 @@ Press **Power** once and tell Luma a story. Ask a follow-up in another language,
 
 See Luma respond to touch and motion, and follow a conversation with captions.
 
+[Watch the full demo on YouTube](https://youtu.be/TgszTfCLil0)
+
 [Download the Sugarat Live demo (MP4)](https://github.com/WillLingCom/sugarat-live/raw/refs/heads/main/artwork/Sugarat%20Live%20-%20GitHub%20demo.mp4)
 
 ### Touch and motion
