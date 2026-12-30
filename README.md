@@ -6,6 +6,18 @@ Press **Power** once and tell Luma a story. Ask a follow-up in another language,
 
 ![Luma on the round screen, from launch to conversation](artwork/Luma-launch-1.6.png)
 
+## Demo
+
+[Download the Sugarat Live demo (MP4)](https://github.com/WillLingCom/sugarat-live/raw/refs/heads/main/artwork/Sugarat%20Live%20-%20GitHub%20demo.mp4)
+
+### Touch and motion
+
+![Sugarat Live touch and motion interactions](artwork/Sugarat%20Live%20-%20interaction.gif)
+
+### Captions and language practice
+
+![Sugarat Live captions and English practice](artwork/Sugarat%20Live%20-%20captions.gif)
+
 ## Play without a network
 
 Try these on Luma’s portrait with the speaker on. You can [listen to all four reactions](artwork/reactions/Luma-reactions.wav) before building.
