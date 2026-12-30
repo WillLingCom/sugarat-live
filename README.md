@@ -1,12 +1,22 @@
-# Sugarat Live
+![SUGARAT Live: Powered by GPT Live — Luma on the Sugarat badge](artwork/SUGARAT%20Live%20Cover%20-%20X%20Style.png)
+
+# SUGARAT Live
 
 **A pocket AI voice companion for the Sugarat round badge.**
 
 Press **Power** once and tell Luma a story. Ask a follow-up in another language, watch her expression change, then press **Power** again to hang up. GPT Live handles the conversation over Wi-Fi. The badge runs the animations, touch and motion effects locally.
 
+[See the demo](#demo) · [Play offline](#play-without-a-network) · [Build your own](#build-your-own) · [Start a call](#start-a-call) · [Make it yours](#make-it-yours)
+
+| TALK | PLAY | MAKE |
+| --- | --- | --- |
+| Converse with GPT Live over Wi-Fi and switch languages. | Touch and motion bring local reactions to the badge. | Build the firmware, run offline tests and remix Luma. |
+
 ![Luma on the round screen, from launch to conversation](artwork/Luma-launch-1.6.png)
 
 ## Demo
+
+See Luma respond to touch and motion, and follow a conversation with captions.
 
 [Download the Sugarat Live demo (MP4)](https://github.com/WillLingCom/sugarat-live/raw/refs/heads/main/artwork/Sugarat%20Live%20-%20GitHub%20demo.mp4)
 
