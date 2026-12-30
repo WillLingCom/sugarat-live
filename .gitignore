@@ -1,0 +1,36 @@
+# ESP-IDF regenerates these, including paths to local components.
+/firmware/build*/
+/firmware/sdkconfig
+/firmware/sdkconfig.old
+/firmware/dependencies.lock
+/firmware/managed_components/
+/build*/
+*.elf
+*.map
+*.bin
+*.log
+*.zip
+*.tar.gz
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+.idea/
+.vscode/
+.cache/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.der
+*.secret
+hardware*.json
+.sugarat*
+.local/
+credentials*
+secrets*
+# Unused example typefaces are not part of the distribution.
+/firmware/components/lvgl/**/*.ttf

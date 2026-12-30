@@ -1,0 +1,12 @@
+Luma Caption Bitmap, 16 px
+Based on GNU Unifont 16.0.04
+Copyright (C) 1998-2025 Roman Czyborra, Paul Hardy, Qianqian Fang, Andrew Miller,
+Johnnie Weaver, David Corbett, Nils Moskopp, Rebecca Bettencourt, Minseo Lee,
+Ho-Seok Ee, et al.
+
+Source  https://unifoundry.com/pub/unifont/unifont-16.0.04/font-builds/unifont-16.0.04.hex.gz
+Project https://unifoundry.com/unifont/index.html
+Upstream license choices include the SIL Open Font License 1.1. The bundled
+subset is distributed under that license. See OFL-1.1.txt. The firmware embeds
+this notice and license after its bitmap data. The subset uses a fixed grid,
+centered narrow glyphs and a square for unavailable characters.

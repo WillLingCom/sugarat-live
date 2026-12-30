@@ -1,0 +1,14 @@
+* text=auto
+*.dat binary
+*.raw binary
+*.gz binary
+artwork/captions/OFL-1.1.txt -text
+artwork/captions/NOTICE.txt -text
+firmware/components/sdgoods_board/lcd/st77916_vendor_init.inc -text
+firmware/platform/partitions.csv -text
+*.mp3 binary
+*.wav binary
+*.png binary
+firmware/components/** linguist-vendored
+firmware/main/apps/luma_portrait.h linguist-generated
+firmware/main/apps/caption_index.h linguist-generated

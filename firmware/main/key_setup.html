@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Sugarat Live · API setup</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#faf9ff;background:#100f29;font:16px/1.55 system-ui,sans-serif;color-scheme:dark}
+main{max-width:470px;margin:auto;padding:clamp(24px,7vh,72px) 24px 32px}
+header{display:flex;align-items:center;gap:9px;color:#bcb2ff;font-size:13px;letter-spacing:.15em;font-weight:700}
+header b{color:#ffcf79;font-size:22px}h1{font-size:32px;line-height:1.2;letter-spacing:-.04em;margin:12px 0}
+p,small,ol{color:#c4c2dd}label{display:flex;gap:9px;align-items:center;font-weight:600}
+input[type=password],button{font:inherit;color:white;border:1px solid #706492;border-radius:14px;background:#211e40;width:100%;padding:14px 16px;margin:9px 0 18px}
+:focus-visible{outline:3px solid #70f5d5;outline-offset:3px}input[type=checkbox]{accent-color:#66f3d2;width:19px;height:19px;margin:0}
+button{background:#74f3d2;color:#141331;font-weight:700;border:0;margin:20px 0 8px;cursor:pointer}
+button:disabled{opacity:.52;cursor:default}#result{color:#ffcf79}small{display:block;font-size:14px;margin:5px 0}
+aside{border-radius:18px;padding:16px 18px;background:#211e40;margin-top:24px}strong{color:#ffcf79}
+a{color:#75f6d6;text-underline-offset:3px}ol{margin:10px 0 0;padding-left:20px;font-size:15px}li+li{margin-top:6px}
+</style></head><body><main>
+<header><b aria-hidden="true">✦</b>Sugarat Live</header>
+<h1>Connect to GPT Live</h1>
+<p>Keep your phone and badge on the same trusted Wi-Fi. Your key goes directly to the badge.</p>
+<p>Before entering a dedicated project key, compare the first 16 hexadecimal characters of the site's SHA-256 certificate fingerprint with the code above the QR. If you can't verify a match, close this page.</p>
+<form id="setup" autocomplete="off" method="post" action="/key" novalidate>
+<label for="key">OpenAI API key</label>
+<input id="key" type="password" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Paste your sk-... key" minlength="20" maxlength="512" required>
+<label><input id="remember" type="checkbox"> Remember on this badge</label>
+<small>Leave this off for this session only. If enabled, the badge saves your key in unencrypted flash after the first successful connection.</small>
+<button id="send" type="submit" disabled>Send to badge</button>
+<small>This keeps the microphone off. API usage may incur charges.</small>
+</form>
+<p role="status" id="result" aria-live="polite"></p>
+<aside><strong>How to get a key</strong>
+<ol><li>Sign in to <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">OpenAI API keys</a> and select your project.</li>
+<li>Choose <b>Create new secret key</b>. Copy it before closing the window.</li>
+<li>Return here, paste the key and tap <b>Send to badge</b>.</li></ol>
+<small>Your project needs API credits or billing and GPT Live access. Live expressions also use Decisions.</small></aside>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const nonce=location.hash.slice(1);
+history.replaceState(null,'','/');
+const expired='This code has expired. Open API setup on your badge and scan again.';
+if(/^[0-9a-f]{32}$/.test(nonce)) $('send').disabled=false;
+else $('result').textContent=expired;
+$('setup').onsubmit=async event=>{
+  event.preventDefault();
+  if($('send').disabled)return;
+  const value=$('key').value.trim();
+  if(!/^sk-[A-Za-z0-9_.-]{17,509}$/.test(value)){
+    $('result').textContent='Check the key and paste it again.';return;
+  }
+  $('send').disabled=true;
+  $('result').textContent='Sending to your badge...';
+  try{
+    const res=await fetch('/key',{method:'POST',cache:'no-store',redirect:'error',credentials:'omit',
+      headers:{'Content-Type':'text/plain','X-Luma-Token':nonce,'X-Luma-Save':$('remember').checked?'1':'0'},body:value});
+    $('key').value='';
+    if(res.ok){$('setup').hidden=true;$('result').textContent='Key received. Press Power on the badge to start a call and verify your key.';}
+    else $('result').textContent=expired;
+  }catch(e){$('key').value='';$('result').textContent='Connection lost. Check your badge and scan a new code if needed.';}
+};
+</script></body></html>

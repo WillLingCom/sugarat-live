@@ -1,0 +1,82 @@
+#include <stdint.h>
+#include <assert.h>
+#include <stdbool.h>
+#include <setjmp.h>
+#include <string.h>
+#include <stdio.h>
+typedef struct {int subtype,address,size;} esp_partition_t;
+typedef struct {const char *project_name;} esp_app_desc_t;
+typedef int esp_err_t;
+typedef struct {int last_launch;} sdgoods_slot_entry_t;
+static esp_partition_t app={0x12,0xc10000,0x200000}, activeBoot={0x10,0x10000,0x600000}, requestArea={0x40,0x1866000,0x3000},factory={0,0x10000,0x600000};
+static bool legacy, valid=true, skip;
+static int writes;
+static jmp_buf jump;
+#define ESP_OK 0
+#define ESP_ERR_INVALID_STATE 1
+#define ESP_ERR_NOT_FOUND 2
+#define ESP_PARTITION_SUBTYPE_APP_FACTORY 0
+#define SDGOODS_LAUNCHER_APP_ID "SDGOODS_LAUNCHER"
+#define running_part() (&app)
+#define esp_ota_get_running_partition() (&app)
+#define esp_ota_get_boot_partition() (&activeBoot)
+#define esp_partition_find_first(t,s,n) ((s)==0x40 ? &requestArea : legacy ? &factory : NULL)
+#define esp_ota_get_partition_description(p,d) ((d)->project_name=valid ? SDGOODS_LAUNCHER_APP_ID : "other",0)
+#define esp_app_get_description() NULL
+#define ESP_LOGE(...)
+#define deny_unless_host(x) true
+#define sdgoods_lcd_set_backlight(x)
+#define sdgoods_boot_set_skip_next(x) skip=(x)
+#define esp_restart() longjmp(jump,1)
+#define sdgoods_slot_partition(x) NULL
+#define esp_ota_set_boot_partition(p) (assert((p)==&factory),writes++,0)
+#define slot_load(...)
+#define slot_save(...)
+#define esp_log_timestamp() 0
+#define sdgoods_audio_bgm_stop()
+/* SDK */
+
+static void check(int expected_writes, bool control_center)
+{
+    writes = 0;
+    skip = false;
+    if (setjmp(jump) == 0) {
+        if (control_center) assert(sdgoods_return_to_launcher() == ESP_ERR_INVALID_STATE);
+        else assert(!sdgoods_multi_app_exit_to_launcher());
+        assert(expected_writes < 0 && !writes && !skip);
+    } else {
+        assert(expected_writes >= 0 && writes == expected_writes && skip);
+    }
+}
+
+static void both(int expected_writes)
+{
+    check(expected_writes, false);
+    check(expected_writes, true);
+}
+
+int main(void)
+{
+    both(0);
+    activeBoot.subtype = 0x11;
+    activeBoot.address = 0x610000;
+    app.address = 0x1210000;
+    app.subtype = 0x1f;
+    both(0);
+    valid = false;
+    both(-1);
+    valid = true;
+    requestArea.size = 0;
+    both(-1);
+    requestArea.size = 0x3000;
+    app.address = 0x1610000;
+    both(-1);
+    app.address = 0xc10000;
+    activeBoot.address = 0x10000;
+    both(-1);
+    legacy = true;
+    both(1);
+    app.subtype = 0;
+    both(-1);
+    puts("PASS: two SDK entry points, V3 A/B, factory, standalone and invalid layouts");
+}
